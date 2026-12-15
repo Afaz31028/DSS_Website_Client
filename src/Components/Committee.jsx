@@ -22,21 +22,21 @@ const Committee = () => {
   const junior = member.slice(2);
 
   return (
-    <section className="max-w-7xl mx-auto pt-8 pb-12 select-none" id='committee'>
+    <section className="font-sans max-w-7xl md:w-full mx-auto pt-8 pb-12 select-none" id='committee'>
       {/* Title */}
       <div className="text-center mb-10">
         <h1 className="text-2xl md:text-3xl font-black underline text-slate-900 dark:text-white">
-          কার্যকরী <span className="text-amber-500">পরিষদ</span>
+          কার্যনির্বাহী <span className="text-amber-500">পরিষদ</span>
         </h1>
         <p className="mt-1 text-slate-500 font-semibold text-lg">(২০২৫-২০২৬)</p>
       </div>
 
       {/* Top Executives (Superior) - Fixed Size Image Cards with Name & Position Overlay */}
-      <div className="flex flex-wrap justify-center gap-8 mb-12">
+      <div className="flex flex-col justify-center gap-8 mb-12 md:flex-row items-center">
         {superior.map((member, index) => (
           <div
             key={index}
-            className="group relative w-[240px] h-[320px] rounded-2xl overflow-hidden shadow-lg border border-slate-200 dark:border-slate-800 transition-all duration-300 hover:scale-105 hover:shadow-2xl bg-slate-900"
+            className="group relative w-75 h-85 rounded-2xl overflow-hidden shadow-lg border border-slate-200 dark:border-slate-800 transition-all duration-300 hover:scale-105 hover:shadow-2xl bg-slate-900"
           >
             {/* Full Card Image */}
             <img
@@ -71,7 +71,7 @@ const Committee = () => {
         >
           {junior.map((member, index) => (
             <div key={index} className="px-3">
-              <div className="group relative w-[220px] h-[300px] rounded-2xl overflow-hidden shadow-md border border-slate-200 dark:border-slate-800 transition-all duration-300 hover:scale-105 hover:shadow-xl bg-slate-900">
+              <div className="group relative w-75 h-85 rounded-2xl overflow-hidden shadow-md border border-slate-200 dark:border-slate-800 transition-all duration-300 hover:scale-105 hover:shadow-xl bg-slate-900">
                 {/* Image */}
                 <img
                   src={member.image}

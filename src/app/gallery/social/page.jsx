@@ -1,7 +1,7 @@
 import Image from "next/image";
 import React from "react";
 import { Image as ImageIcon } from "lucide-react";
-import { Pagination } from "@heroui/react";
+import { Button, Pagination } from "@heroui/react";
 import Link from "next/link";
 
 const SocialEvents = async ({ searchParams }) => {
@@ -26,7 +26,8 @@ const SocialEvents = async ({ searchParams }) => {
     <section className="py-8 bg-slate-50/50 dark:bg-slate-950/50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-5">
         {/* Header Section */}
-        <div className="mb-10 text-center md:text-left">
+        <div className="flex justify-around">
+          <div className="mb-10 text-center md:text-left">
           <h3 className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white tracking-tight">
             সোশ্যাল উইং এর অধীনে অনুষ্ঠিত{" "}
             <span className="bg-gradient-to-r from-amber-500 to-orange-500 bg-clip-text text-transparent">
@@ -34,6 +35,10 @@ const SocialEvents = async ({ searchParams }) => {
             </span>
           </h3>
           <div className="mt-2 h-1 w-20 bg-gradient-to-r from-amber-500 to-orange-500 rounded-full hidden md:block" />
+        </div>
+        <div>
+          <Link href={'/'}><Button className="w-20 bg-green-500 font-bold text-white rounded-xl px-3 py-1" >হোম</Button></Link>
+        </div>
         </div>
 
         {/* Empty State / Photo Grid */}

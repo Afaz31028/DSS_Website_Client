@@ -1,53 +1,68 @@
 "use client"
-import { Button } from '@heroui/react';
 import Link from 'next/link';
-import React from 'react';
-import { FaHome} from 'react-icons/fa';
-import { GrGallery } from 'react-icons/gr';
-import { MdNotes, MdOutlineDescription } from 'react-icons/md';
+import React, { useState } from 'react';
+import { FiMenu, FiX } from 'react-icons/fi';
+
+const menus = [
+    { name: "হোম", path: "/" },
+    { name: "কার্যনির্বাহী পরিষদ", path: "/#committee" },
+    { name: "গ্যালারি", path: "/#gallery" },
+    { name: "আমাদের সম্পর্কে", path: "/#about-us" },
+    { name: "এডমিন", path: "/login" },
+];
 
 const Nabvar = () => {
-
-    const menus= [
-        {name: "হোম",icon: <FaHome />, path: ""},
-        {name: "কার্যকরী পরিষদ",icon: <MdNotes />,path: "#committee"},
-        {name: "গ্যালারি",icon: <GrGallery />,path: "#gallery"},
-        {name: "আমাদের সম্পর্কে",icon: <MdOutlineDescription />,path: "#about-us"},
-        {name: "এডমিন",icon: <MdOutlineDescription />,path: "/login"},
-    ]
+    const [open, setOpen] = useState(false);
 
     return (
-        <div className='flex justify-between items-center px-8 lg:px-12 py-4 bg-slate-950 border-b border-slate-800 shadow-xl sticky top-0 z-50'>
-            <div>
-                <h1 className='text-3xl font-extrabold bg-gradient-to-r from-emerald-400 to-teal-200 bg-clip-text text-transparent tracking-widest'>
-                    DSS
-                </h1>
-            </div>
-            <div className='flex justify-center gap-4 items-center'>
-                {
-                    menus.map((item,index)=> (
-                        <Link key={index} href={item.path}>
-                            <li className='list-none border-r-5 border-amber-500 bg-gradient-to-r rounded-lg from-emerald-400 via-teal-400 to-emerald-500 font-bold flex justify-center gap-2 items-center text-sm px-2 py-1  transition-all duration-200 cursor-pointer'>
-                                <p className='hover:text-black'>{item.icon}</p>
-                                {item.name}
+        <header className='pointer-events-none sticky top-4 z-50 flex justify-center px-4 font-sans'>
+            <nav className='pointer-events-auto relative w-320'>
+                {/* Pill bar */}
+                <div className='flex items-center justify-between p-1 gap-6 rounded-full bg-[#1f1f1f] shadow-[0_18px_30px_rgba(0,0,0,0.3)] lg:gap-12'>
+                    <Link href="/" aria-label="হোম" className='flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white text-sm font-extrabold text-[#1f1f1f]'>
+                        DSS
+                    </Link>
+
+                    <ul className='hidden items-center gap-10 lg:flex'>
+                        {menus.map((item) => (
+                            <li key={item.path}>
+                                <Link href={item.path} className='whitespace-nowrap text-base text-white transition-colors hover:text-neutral-400'>
+                                    {item.name}
+                                </Link>
                             </li>
+                        ))}
+                    </ul>
+
+                    <div className='flex items-center gap-2'>
+                        <Link href="/#contact" className='whitespace-nowrap rounded-full bg-white px-5 py-3 text-sm font-medium text-[#1f1f1f] transition-colors hover:bg-neutral-200 lg:px-6 lg:text-base'>
+                            যোগাযোগ করুন
                         </Link>
-                    ))
-                }
-            </div>
-            <div>
-                <Link
-                    href="#contact"
-                    className="block"
-                  >
-                    <Button className="h-8 w-full rounded-xl bg-gradient-to-r from-emerald-400 via-teal-400 to-emerald-500 font-bold text-slate-950 shadow-lg shadow-emerald-500/10 transition-all duration-300 hover:shadow-emerald-500/20">
-                      <span className="flex items-center justify-center gap-2 text-xs">
-                        যোগাযোগ করুন
-                      </span>
-                    </Button>
-                  </Link>
-            </div>
-        </div>
+                        <button
+                            type="button"
+                            aria-label="মেনু"
+                            aria-expanded={open}
+                            onClick={() => setOpen(!open)}
+                            className='flex h-11 w-11 items-center justify-center rounded-full text-2xl text-white lg:hidden'
+                        >
+                            {open ? <FiX /> : <FiMenu />}
+                        </button>
+                    </div>
+                </div>
+
+                {/* Mobile menu */}
+                {open && (
+                    <ul className='absolute inset-x-0 top-full mt-2 rounded-3xl bg-[#1f1f1f] p-3 shadow-xl lg:hidden'>
+                        {menus.map((item) => (
+                            <li key={item.path}>
+                                <Link href={item.path} onClick={() => setOpen(false)} className='block rounded-full px-4 py-3 text-white hover:bg-white/10'>
+                                    {item.name}
+                                </Link>
+                            </li>
+                        ))}
+                    </ul>
+                )}
+            </nav>
+        </header>
     );
 };
 

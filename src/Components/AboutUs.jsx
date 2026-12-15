@@ -5,17 +5,28 @@ import {
   BookOpen,
   HeartHandshake,
   Leaf,
-  Users,
-  CheckCircle2,
+  MoonStar,
+  Lightbulb,
+  Trophy
 } from "lucide-react";
+import Image from "next/image";
 
 const AboutUs = () => {
+
+  const person1 = "https://i.ibb.co.com/bMFV6HC0/483062430-3965634827016534-4293772202744308805-n.jpg"
+  const person2 = "https://i.ibb.co.com/Gfx8nYGG/497912322-2378006072596726-2425226631801474816-n.jpg"
+
+  const leadership = [
+    { image: person1, name: "আব্দুল আহাদ সুমন", role: "আহবায়ক (১ম কমিটি)" },
+    { image: person2, name: "রেজাউল করিম জুয়েল", role: "সদস্য সচিব (১ম কমিটি)" },
+  ];
+
   const wings = [
     {
-      icon: BookOpen,
+      icon: MoonStar,
       title: "রিলিজিয়াস উইং",
       description:
-        "ঈদে মিলাদুন্নবী (সা.), শবে বরাত, আশুরা, সেমিনার ও ইফতার মাহফিলসহ বিভিন্ন ধর্মীয় ও শিক্ষামূলক আয়োজন।",
+        "ঈদে মিলাদুন্নবী (সা.) উদযাপন, শবে বরাতে হালুয়া রুটি বিতরণ, শাহজালাল (রহ.) এর ওফাত বার্ষিকী পালন, ইসলামিক নলেজ সেমিনার ও ইফতার মাহফিলসহ বিভিন্ন ধর্মীয় ও শিক্ষামূলক আয়োজন",
       badge: "রিলিজিয়াস",
       color: "from-amber-500 to-orange-500",
       bgLight: "bg-amber-50 dark:bg-amber-950/20",
@@ -23,70 +34,82 @@ const AboutUs = () => {
       textColor: "text-amber-600 dark:text-amber-400",
     },
     {
-      icon: Leaf,
-      title: "সোশ্যাল উইং",
+      icon: HeartHandshake,
+      title: "সোশ্যাল ওয়েলফেয়ার উইং",
       description:
-        "বৃক্ষরোপণ কর্মসূচি, সামাজিক ও নৈতিক অবক্ষয় রোধে সেমিনার এবং মাদকবিরোধী সচেতনতামূলক ক্যাম্পেইন।",
-      badge: "সোশ্যাল",
+        "বৃক্ষরোপণ কর্মসূচি, সামাজিক ও নৈতিক অবক্ষয় রোধে সেমিনার এবং মানসিক স্বাস্থ্য সচেতনতামূলক সেমিনার, শীতবস্ত্র বিতরণ, অসুস্থ সাস্টিয়ানদের জন্য ফান্ড কালেকশন, জরুরী প্রয়োজনে ব্লাড ব্যাগ সংগ্রহ ইত্যাদি",
+      badge: "সোশ্যাল ওয়েলফেয়ার",
       color: "from-emerald-500 to-teal-600",
       bgLight: "bg-emerald-50 dark:bg-emerald-950/20",
       border: "border-emerald-200 dark:border-emerald-900/40",
       textColor: "text-emerald-600 dark:text-emerald-400",
     },
     {
-      icon: HeartHandshake,
-      title: "ওয়েলফেয়ার উইং",
+      icon: Lightbulb,
+      title: "স্কিল ডেভেলপমেন্ট উইং",
       description:
-        "শীতবস্ত্র বিতরণ, ইফতার ও খাবার বিতরণ এবং অসহায় মানুষের মাঝে অর্থসহায়তাসহ মানবিক কার্যক্রম।",
-      badge: "ওয়েলফেয়ার",
+        "পাবলিক স্পিকিং ওয়ার্কশপ, ভিডিও এডিটিং মাস্টারিং কোর্স, ক্যানভা ডিজাইন ওয়ার্কশপ ইত্যাদি",
+      badge: "স্কিল ডেভেলপমেন্ট",
       color: "from-blue-500 to-indigo-600",
       bgLight: "bg-blue-50 dark:bg-blue-950/20",
       border: "border-blue-200 dark:border-blue-900/40",
       textColor: "text-blue-600 dark:text-blue-400",
+    },
+    {
+      icon: BookOpen,
+      title: "লাইব্রেরি এন্ড রিসার্চ উইং",
+      description:
+        "নলেজ আড্ডা, বই পড়া কম্পিটিশন, ব্যাসিক পাইথন প্রোগ্রামিং ওয়ার্কশপ, সিরাত কুইজ প্রতিযোগিতা ইত্যাদি",
+      badge: "লাইব্রেরি এন্ড রিসার্চ",
+      color: "from-violet-500 to-purple-600",
+      bgLight: "bg-violet-50 dark:bg-violet-950/20",
+      border: "border-violet-200 dark:border-violet-900/40",
+      textColor: "text-violet-600 dark:text-violet-400",
+    },
+    {
+      icon: Trophy,
+      title: "কালচারাল এন্ড স্পোর্টস উইং",
+      description:
+        "বার্ষিক নাত সন্ধ্যা, মাসিক সাংস্কৃতিক আড্ডা, স্পোর্টস ডে, বার্ষিক ট্যুর, বাববিকিউ আয়োজন, ফল উৎসব ইত্যাদি",
+      badge: "কালচারাল এন্ড স্পোর্টস",
+      color: "from-rose-500 to-pink-600",
+      bgLight: "bg-rose-50 dark:bg-rose-950/20",
+      border: "border-rose-200 dark:border-rose-900/40",
+      textColor: "text-rose-600 dark:text-rose-400",
     },
   ];
 
   return (
     <section
       id="about-us"
-      className="relative overflow-hidden bg-slate-50 dark:bg-slate-950 py-20 sm:pt-5 sm:pb-10 select-none"
+      className="font-banglaOnly relative overflow-hidden bg-slate-50 dark:bg-slate-950 py-20 sm:pt-5 sm:pb-10 select-none"
     >
       {/* Background Glows */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
-        <div className="absolute -top-32 left-1/2 h-96 w-96 -translate-x-1/2 rounded-full blur-3xl" />
+        <div className="absolute -top-32 left-1/2 h-96 w-96 -translate-x-1/2 rounded-full bg-amber-400/10 blur-3xl" />
         <div className="absolute top-1/3 -left-32 h-80 w-80 rounded-full bg-emerald-400/10 blur-3xl" />
         <div className="absolute bottom-0 -right-32 h-80 w-80 rounded-full bg-blue-400/10 blur-3xl" />
       </div>
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Header */}
-        <div className="mx-auto mb-14 max-w-3xl text-center">
-          <h1 className="text-2xl md:text-3xl font-black underline text-slate-900 dark:text-white tracking-tight">
-            আমাদের <span className="text-amber-500">কার্যক্রমসমূহ</span>
+        <div className="mx-auto mb-8 max-w-3xl text-center">
+          <h1 className="text-2xl md:text-3xl font-black text-slate-900 dark:text-white">
+            ডিএসএস সম্পর্কে <span className="bg-gradient-to-r from-amber-500 via-orange-500 to-amber-500 bg-clip-text text-transparent">জানুন</span>
           </h1>
-
-          <p className="mt-4 text-base leading-8 text-slate-600 sm:text-lg dark:text-slate-400">
-            ধর্মীয় মূল্যবোধ, সামাজিক দায়িত্ববোধ ও মানবিকতার সমন্বয়ে একটি
-            সুন্দর ও সচেতন সমাজ গড়ার প্রত্যয়ে আমাদের পথচলা।
-          </p>
         </div>
 
         {/* Main Banner Card */}
         <div className="relative overflow-hidden rounded-[2.5rem] border border-slate-200/80 bg-white shadow-2xl dark:border-slate-800 dark:bg-slate-900">
-          <div className="h-2 w-full bg-gradient-to-r from-amber-500 via-emerald-500 to-blue-500" />
-
           <div className="grid lg:grid-cols-[1.1fr_0.9fr]">
             {/* Left Content */}
             <div className="p-7 sm:p-10 lg:p-12">
               <div className="mb-6 flex items-center gap-4">
-                <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-amber-400 to-orange-500 text-white shadow-lg shadow-amber-500/20">
-                  <Users className="h-7 w-7" />
-                </div>
                 <div>
-                  <h2 className="text-xl font-bold text-slate-900 sm:text-2xl dark:text-white">
+                  <h2 className="text-xl font-bold text-[#0c8ade] sm:text-2xl dark:text-white">
                     ডিভাইন স্পেকট্রাম সাস্ট
                   </h2>
-                  <p className="mt-0.5 text-xs font-semibold tracking-wide text-slate-500 dark:text-slate-400">
+                  <p className="mt-0.5 text-s font-semibold tracking-wide text-slate-500 dark:text-slate-400">
                     Divine Spectrum SUST — DSS
                   </p>
                 </div>
@@ -97,41 +120,22 @@ const AboutUs = () => {
                   <strong className="font-bold text-slate-900 dark:text-white">
                     ডিভাইন স্পেকট্রাম সাস্ট (DSS)
                   </strong>{" "}
-                  সাস্টের শিক্ষার্থীদের দ্বারা পরিচালিত একটি ধর্মীয়, সামাজিক ও
-                  মানবিক সংগঠন। মহানবী হযরত মুহাম্মদ (সা.)-এর জীবনাদর্শ ও ইসলামী
-                  মূল্যবোধকে ধারণ করে সমাজের মানুষের মধ্যে নৈতিকতা, মানবিকতা,
-                  সচেতনতা ও পারস্পরিক সহযোগিতার চেতনা গড়ে তোলাই ডিএসএসের অন্যতম
+                  সাস্টের শিক্ষার্থীদের দ্বারা পরিচালিত একটি ধর্মীয়, সামাজিক,
+                  মানবিক ও সাংস্কৃতিক সংগঠন। ধর্মীয় মূল্যবোধকে ধারণ করে মানুষের মধ্যে নৈতিকতা, মানবিকতা,
+                  সচেতনতা ও পারস্পরিক সহযোগিতার মনোভাব গড়ে তোলা এবং স্কিল ডেভেলপমেন্ট, জ্ঞানচর্চা, রিসার্চ, সুস্থ সাংস্কৃতিক চর্চার মাধ্যমে নিজেদেরকে গড়ে তোলাই ডিএসএসের প্রধান
                   লক্ষ্য।
                 </p>
 
                 <p>
-                  ২০২৩ সালের ১ জুলাই ১৮ জন সদস্য নিয়ে ডিভাইন স্পেকট্রাম সাস্টের
-                  যাত্রা শুরু হয়। সংগঠনের কার্যক্রম পরিচালনায় রয়েছে ২৫
-                  সদস্যের একটি কার্যনির্বাহী কমিটি এবং দিকনির্দেশনা ও পরামর্শ
-                  প্রদানের জন্য রয়েছে ৭ সদস্যবিশিষ্ট একটি অ্যাডভাইজরি কমিটি।
-                </p>
-
-                <p>
-                  মূলত তিনটি উইং—{" "}
-                  <span className="font-bold text-amber-600 dark:text-amber-400">
-                    রিলিজিয়াস
-                  </span>
-                  ,{" "}
-                  <span className="font-bold text-emerald-600 dark:text-emerald-400">
-                    সোশ্যাল
-                  </span>{" "}
-                  ও{" "}
-                  <span className="font-bold text-blue-600 dark:text-blue-400">
-                    ওয়েলফেয়ার
-                  </span>{" "}
-                  —এর মাধ্যমে ডিএসএস তার কার্যক্রম পরিচালনা করে।
+                  ২০২৩ সালের ১লা জুলাই ডিভাইন স্পেকট্রাম সাস্টের
+                  যাত্রা শুরু হয়। সংগঠনের কার্যক্রম পরিচালিত হয় মূল তিনটি কমিটির মাধ্যমে। সেগুলো হলো কার্যনির্বাহী কমিটি, স্ট্যান্ডিং কমিটি এবং এডভাইজরি কমিটি। বর্তমানে ৫টি ডিমান্ডিং উইং (<span className="font-bold text-black">Religious, Socail Welfare, Skill Development, Library & Research, Cultural & Sport</span>) এর মাধ্যমে বিভিন্ন প্রোগ্রাম আয়োজন করে যাচ্ছে।
                 </p>
               </div>
             </div>
 
             {/* Right Stats Grid */}
             <div className="relative flex items-center bg-slate-50/80 p-7 sm:p-10 lg:p-12 dark:bg-slate-950/60">
-              <div className="grid w-full grid-cols-2 gap-4">
+              <div className="grid w-full grid-cols-1 md:grid-cols-2 text-center gap-4">
                 <div className="rounded-2xl border border-slate-200 bg-white p-6 transition-all hover:-translate-y-1 hover:shadow-lg">
                   <p className="text-3xl font-black text-amber-500">২০২৩</p>
                   <p className="mt-2 text-sm font-semibold text-slate-600 dark:text-slate-400">
@@ -140,7 +144,7 @@ const AboutUs = () => {
                 </div>
 
                 <div className="rounded-2xl border border-slate-200 bg-white p-6 transition-all hover:-translate-y-1 hover:shadow-lg">
-                  <p className="text-3xl font-black text-emerald-500">২৫+</p>
+                  <p className="text-3xl font-black text-emerald-500">২৩</p>
                   <p className="mt-2 text-sm font-semibold text-slate-600 dark:text-slate-400">
                     কার্যনির্বাহী সদস্য
                   </p>
@@ -149,12 +153,12 @@ const AboutUs = () => {
                 <div className="rounded-2xl border border-slate-200 bg-white p-6 transition-all hover:-translate-y-1 hover:shadow-lg">
                   <p className="text-3xl font-black text-blue-500">৭</p>
                   <p className="mt-2 text-sm font-semibold text-slate-600 dark:text-slate-400">
-                    অ্যাডভাইজরি সদস্য
+                    সম্মানিত এডভাইজর
                   </p>
                 </div>
 
                 <div className="rounded-2xl border border-slate-200 bg-white p-6 transition-all hover:-translate-y-1 hover:shadow-lg">
-                  <p className="text-3xl font-black text-orange-500">৩</p>
+                  <p className="text-3xl font-black text-orange-500">৫</p>
                   <p className="mt-2 text-sm font-semibold text-slate-600 dark:text-slate-400">
                     মূল উইং
                   </p>
@@ -163,11 +167,49 @@ const AboutUs = () => {
             </div>
           </div>
 
+          {/* Leadership / Conveners Section — fixed image handling */}
+          <div className="border-t border-slate-200 bg-white p-7 sm:p-10 lg:p-12 dark:border-slate-800 dark:bg-slate-900">
+            <h3 className="mb-8 text-center text-xl font-bold text-white sm:text-2xl dark:text-white">
+              যাদের প্রতি{" "}
+              <span className="text-amber-500">ডিএসএস পরিবার কৃতজ্ঞ</span>
+            </h3>
+
+            <div className="mx-auto grid max-w-2xl gap-6 sm:grid-cols-2">
+              {leadership.map((person, idx) => (
+                <div
+                  key={idx}
+                  className="group relative overflow-hidden rounded-2xl border border-slate-200 bg-slate-50/60 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl dark:border-slate-800 dark:bg-slate-950/40"
+                >
+                  {/* Fixed aspect-ratio image container — required for next/image without explicit width/height */}
+                  <div className="relative aspect-[4/3] w-full overflow-hidden bg-slate-200 dark:bg-slate-800">
+                    <Image
+                      src={person.image}
+                      alt={person.name}
+                      fill
+                      sizes="(max-width: 640px) 100vw, 50vw"
+                      className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/0 to-black/0" />
+                  </div>
+
+                  <div className="p-5 text-center">
+                    <h4 className="text-base font-bold text-slate-900 dark:text-white">
+                      {person.name}
+                    </h4>
+                    <p className="mt-1 inline-flex items-center gap-1.5 rounded-full bg-amber-50 px-3 py-1 text-xs font-semibold text-amber-700 dark:bg-amber-950/40 dark:text-amber-300">
+                      {person.role}
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
           {/* Wing Cards Grid */}
-          <div className="border-t border-slate-200 bg-slate-50/40 p-7 sm:p-10 lg:p-12 dark:border-slate-800 dark:bg-slate-950/30">
+          <div className="border-t border-slate-200 bg-slate-50/40 mt-6 p-10 lg:p-12 dark:border-slate-800 dark:bg-slate-950/30">
             <h3 className="mb-8 text-center text-xl font-bold text-slate-900 sm:text-2xl dark:text-white">
-              আমাদের মূল ৩টি{" "}
-              <span className="text-amber-500">কার্যক্রমের উইং</span>
+              আমাদের মূল ৫টি{" "}
+              <span className="text-amber-500">উইং এর কার্যক্রম</span>
             </h3>
 
             <div className="grid gap-6 md:grid-cols-3">
@@ -179,7 +221,7 @@ const AboutUs = () => {
                     className={`group relative rounded-2xl border ${wing.border} ${wing.bgLight} p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl`}
                   >
                     <div
-                      className={`mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-r ${wing.color} text-white shadow-md`}
+                      className={`mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-r ${wing.color} text-white shadow-md transition-transform duration-300 group-hover:scale-110 group-hover:rotate-3`}
                     >
                       <Icon className="h-6 w-6" />
                     </div>
@@ -198,64 +240,6 @@ const AboutUs = () => {
                 );
               })}
             </div>
-          </div>
-
-          {/* Development / Skill Section */}
-          <div className="group relative overflow-hidden rounded-2xl border border-slate-200/80 bg-slate-50/50 p-6 backdrop-blur-xl sm:p-10 lg:p-12 dark:border-slate-800/80 dark:bg-slate-900/40">
-            {/* Modern background glow effect */}
-            <div className="absolute -right-20 -top-20 h-64 w-64 rounded-full bg-blue-500/10 blur-3xl transition-all duration-700 group-hover:bg-amber-500/15 dark:bg-blue-600/10 dark:group-hover:bg-amber-500/10" />
-
-            <div className="relative z-10 grid gap-8 lg:grid-cols-[0.85fr_1.15fr] lg:items-center">
-              <div>
-                {/* Sleek Pill Badge */}
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-blue-200/60 bg-blue-50/80 px-3.5 py-1 text-xs font-semibold text-blue-700 shadow-sm backdrop-blur-sm dark:border-blue-800/50 dark:bg-blue-950/40 dark:text-blue-300">
-                  <span className="h-1.5 w-1.5 rounded-full bg-blue-500 animate-pulse" />
-                  ইনডোর ও আউটডোর ইভেন্ট
-                </span>
-
-                {/* Main Title with subtle gradient text on dark mode */}
-                <h3 className="mt-4 text-2xl font-black tracking-tight text-slate-900 sm:text-3xl dark:bg-gradient-to-r dark:from-white dark:via-slate-100 dark:to-slate-300 dark:bg-clip-text dark:text-transparent">
-                  সদস্যদের দক্ষতা ও আত্মোন্নয়নমূলক আয়োজন
-                </h3>
-              </div>
-
-              <div className="space-y-4">
-                <p className="text-[15px] leading-relaxed text-slate-600 sm:text-base dark:text-slate-300">
-                  ডিএসএস তার সদস্যদের ব্যক্তিগত ও সামাজিক দক্ষতা বৃদ্ধির জন্যও
-                  বিভিন্ন আয়োজন করে থাকে।
-                </p>
-
-                {/* Modern Interactive Feature Tags */}
-                <div className="flex flex-wrap gap-2.5 pt-1">
-                  {[
-                    "সফট স্কিল ডেভেলপমেন্ট ওয়ার্কশপ",
-                    "নলেজ আড্ডা",
-                    "সাংস্কৃতিক সন্ধ্যা",
-                    "ফল উৎসব",
-                    "স্পোর্টস ডে",
-                  ].map((item, i) => (
-                    <span
-                      key={i}
-                      className="group/chip inline-flex items-center gap-2.5 rounded-xl border border-slate-200/90 bg-white/90 px-4 py-2.5 text-xs font-semibold text-slate-700 shadow-[0_2px_8px_-2px_rgba(0,0,0,0.05)] backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:border-amber-400/80 hover:bg-gradient-to-r hover:from-amber-50/90 hover:to-orange-50/90 hover:text-amber-950 hover:shadow-lg hover:shadow-amber-500/10 dark:border-slate-800 dark:bg-slate-900/90 dark:text-slate-200 dark:hover:border-amber-500/50 dark:hover:from-amber-950/40 dark:hover:to-orange-950/40 dark:hover:text-amber-200 dark:hover:shadow-amber-500/5"
-                    >
-                      <div className="flex h-5 w-5 items-center justify-center rounded-md bg-emerald-500/10 text-emerald-600 transition-all duration-300 group-hover/chip:rotate-12 group-hover/chip:bg-amber-500/20 group-hover/chip:text-amber-600 dark:bg-emerald-500/20 dark:text-emerald-400 dark:group-hover/chip:text-amber-400">
-                        <CheckCircle2 className="h-3.5 w-3.5" />
-                      </div>
-                      <span>{item}</span>
-                    </span>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Closing Statement */}
-          <div className="border-t border-slate-200 bg-gradient-to-br from-amber-50/60 via-white to-emerald-50/60 p-4 text-center sm:p-5 dark:border-slate-800 dark:from-amber-950/20 dark:via-slate-900 dark:to-emerald-950/20">
-            <p className="mx-auto mt-3 max-w-4xl text-base font-semibold leading-8 text-slate-800 sm:text-sm dark:text-slate-200">
-              ধর্মীয় মূল্যবোধ, সামাজিক দায়িত্ববোধ ও মানবিকতার সমন্বয়ে একটি
-              সুন্দর, নৈতিক ও সচেতন সমাজ গঠনের লক্ষ্যে ডিভাইন স্পেকট্রাম সাস্ট
-              তার কার্যক্রম অব্যাহত রেখে এগিয়ে যাচ্ছে।
-            </p>
           </div>
         </div>
       </div>

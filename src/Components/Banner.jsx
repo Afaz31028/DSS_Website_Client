@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import React, { useEffect, useState } from "react";
 import Marquee from "react-fast-marquee";
 import { Swiper, SwiperSlide } from "swiper/react";
@@ -36,18 +35,18 @@ const Banner = () => {
   }, []);
 
   return (
-    <div className="w-full bg-slate-50 pt-8 pb-12 text-slate-800">
+    <div className="w-full font-banglaOnly bg-slate-50 py-8 md:pt-8 md:pb-12 text-slate-800">
       {/* Notice Bar */}
-      <div className="max-w-7xl mx-auto px-4 mb-6">
-        <div className="flex items-center bg-slate-900 border border-slate-800 rounded-xl overflow-hidden shadow-md">
-          <span className="bg-emerald-600 text-white font-extrabold text-xs md:text-sm px-4 py-2.5 shrink-0 z-10 tracking-wide">
+      <div className="max-w-7xl mx-auto px-3 sm:px-4 mb-4 md:my-6">
+        <div className="flex items-center bg-white border border-slate-800 rounded-xl overflow-hidden shadow-md">
+          <span className="bg-amber-400 text-black font-extrabold text-xs md:text-sm px-3 md:px-4 py-2 md:py-2.5 shrink-0 z-10 tracking-wide">
             নোটিশ
           </span>
 
           <Marquee
             speed={45}
             gradient={false}
-            className="py-2 text-sm text-slate-200 font-medium"
+            className="py-2 text-xs sm:text-sm text-black font-medium"
           >
             {notice}&nbsp;&nbsp;&nbsp;&nbsp;
           </Marquee>
@@ -55,7 +54,7 @@ const Banner = () => {
       </div>
 
       {/* Main Slider */}
-      <div className="max-w-7xl mx-auto px-4 pt-4">
+      <div className="max-w-7xl mx-auto px-3 sm:px-4 pt-2 md:pt-4">
         {banner.length > 0 && (
           <Swiper
             key={banner.length}
@@ -72,11 +71,11 @@ const Banner = () => {
             }}
             slidesPerView={1}
             spaceBetween={0}
-            className="rounded-2xl overflow-hidden shadow-xl border border-gray-200"
+            className="rounded-2xl overflow-hidden shadow-xl border border-gray-200 [&_.swiper-pagination]:!top-2.5 [&_.swiper-pagination]:!bottom-auto"
           >
             {banner.map((item, index) => (
               <SwiperSlide key={item._id || index}>
-                <div className="relative w-full h-[320px] sm:h-[420px] md:h-[500px]">
+                <div className="relative w-full h-[240px]  sm:h-[400px] md:h-[500px]">
                   <img
                     src={item.image}
                     alt={item.title}
@@ -84,19 +83,16 @@ const Banner = () => {
                   />
 
                   {/* Dark Overlay */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/35 to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/20 to-transparent" />
 
-                  {/* Caption */}
-                  <div className="absolute bottom-0 left-0 right-0 p-2 sm:p-3 md:p-2">
-                    <div className="bg-slate-900/80 backdrop-blur-md border border-slate-700/60 rounded-xl p-4 md:p-2 shadow-2xl">
-                      <h2 className="text-lg sm:text-lg md:text-xl font-black text-amber-400 mb-2 leading-tight">
-                        {item.title}
-                      </h2>
+                  <div className="absolute inset-x-0 bottom-0 bg-slate-900/80 backdrop-blur-md border-t border-slate-700/60 px-3 py-2 md:px-5 md:py-4">
+                    <h2 className="text-sm sm:text-lg md:text-xl font-black text-amber-400 mb-0.5 md:mb-2 leading-snug line-clamp-1 md:line-clamp-none">
+                      {item.title}
+                    </h2>
 
-                      <p className="text-slate-200 text-xs sm:text-sm md:text-base leading-relaxed">
-                        {item.description}
-                      </p>
-                    </div>
+                    <p className="text-slate-200 text-[11px] sm:text-sm md:text-base leading-snug md:leading-relaxed line-clamp-2 sm:line-clamp-3 md:line-clamp-none">
+                      {item.description}
+                    </p>
                   </div>
                 </div>
               </SwiperSlide>

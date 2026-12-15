@@ -1,4 +1,4 @@
-import { Anek_Bangla, Geist, Geist_Mono } from "next/font/google";
+import { Anek_Bangla, Geist, Geist_Mono, Noto_Sans_Bengali } from "next/font/google";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -11,9 +11,10 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-const anekBangla = Anek_Bangla({
-  variable: "--font-anek_bangla",
-  subsets: ["bengali"],
+const notoBengali = Noto_Sans_Bengali({
+  subsets: ['bengali'],
+  weight: ['400', '700'],
+  variable: '--font-noto-bengali',
 });
 
 export const metadata = {
@@ -25,9 +26,15 @@ export default function RootLayout({ children }) {
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} ${anekBangla.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} ${notoBengali.variable} h-full antialiased`}
     >
-      <body className="font-bangla min-h-full flex flex-col">{children}</body>
+
+      <body className="font-sans antialiased min-h-full flex flex-col">
+        <main>
+          {children}
+        </main>
+        
+        </body>
     </html>
   );
 }

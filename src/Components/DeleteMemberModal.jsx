@@ -57,9 +57,9 @@ const DeleteMemberModal = ({ member}) => {
                 <p className="text-sm leading-relaxed text-slate-400">
                   Are you sure you want to permanently delete{" "}
                   <span className="font-semibold text-slate-200 underline decoration-red-500/40 decoration-2 underline-offset-2">
-                    {name}
+                    {name} ? <br />
                   </span>
-                  ? This action cannot be undone.
+                  This action cannot be undone.
                 </p>
               </Modal.Body>
 

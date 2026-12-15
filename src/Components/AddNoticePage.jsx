@@ -13,10 +13,12 @@ const AddNoticePage = () => {
       const res= await fetch(`${process.env.NEXT_PUBLIC_SERVER_URL}/admin/display-notice`);
       const data = await res.json();
       // console.log("NoticeData: ", data[0]._id)
-      setNoticeId(data[0]._id);
+      setNoticeId(data[0]);
     }
     fetchNotice();
   },[])
+
+  // console.log(noticeId)
 
   const onSubmit = async (e) => {
     e.preventDefault();
@@ -25,11 +27,11 @@ const AddNoticePage = () => {
     const formData = new FormData(e.currentTarget);
     const noticeData = Object.fromEntries(formData);
 
-    console.log(noticeId)
+    // console.log(noticeId)
 
     try {
       const res = await fetch(
-        `${process.env.NEXT_PUBLIC_SERVER_URL}/admin/edit-notice/${noticeId}`,
+        `${process.env.NEXT_PUBLIC_SERVER_URL}/admin/edit-notice/${noticeId._id}`,
         {
           method: "PATCH",
           headers: {
@@ -90,7 +92,7 @@ const AddNoticePage = () => {
 
         {/* Form */}
         <Form className="flex w-full flex-col gap-6" onSubmit={onSubmit}>
-          <TextField name="notice" type="text" className="flex flex-col gap-2.5">
+          <TextField name="notice" type="text" className="flex flex-col gap-2.5" defaultValue={noticeId.notice}>
             <Label className="text-xs font-semibold uppercase tracking-wider text-slate-300 ml-1">
               নোটিশ লিখুনঃ
             </Label>
